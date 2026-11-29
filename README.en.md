@@ -17,11 +17,15 @@ Built for UU Remote · Dedicated portrait display · Native gestures · App Libr
 </div>
 
 <p align="center">
-<img src="Assets/WindowsMedia/phone-running.png" width="30%" alt="App Library on the Windows phone display">
-<img src="Assets/WindowsMedia/phone-tour-live.gif" width="30%" alt="Live captured demonstration: search, open and fit a terminal">
-<img src="Assets/WindowsMedia/phone-gpt-live.png" width="30%" alt="Actual ChatGPT desktop app on the Snug phone display">
-<br><sub>App Library · Terminal demonstration · ChatGPT desktop</sub>
-<br><sub>Actual Windows virtual-display captures; edited time-sampled demonstration, not a UU mobile client recording.</sub>
+<img src="Assets/WindowsMedia/readme-hero.svg" width="100%" alt="Snug for Windows: fit Windows apps to a dedicated portrait phone display">
+</p>
+
+<p align="center">
+<img src="Assets/WindowsMedia/phone-running.png" width="29%" alt="App Library on the Snug phone display">
+<img src="Assets/WindowsMedia/phone-tour-live.gif" width="29%" alt="Live demonstration: search for and open a Windows window">
+<img src="Assets/WindowsMedia/phone-terminal-live.png" width="29%" alt="A Windows terminal running on the Snug phone display">
+<br><sub>App Library · Find and open a window · Real terminal session</sub>
+<br><sub>The hero is a feature illustration; the images below are actual Windows virtual-display captures.</sub>
 </p>
 
 Snug for Windows is an independent community port of [Snug](https://github.com/zephyr4123/snug), maintained by [rizetngan](https://github.com/rizetngan). Based on Snug 2.5.0, it uses C# / .NET 10 / WPF. For macOS, visit the upstream project.
@@ -102,9 +106,9 @@ Snug adapts the display mode to Chrome's minimum window width and restores the o
 ### Coding workflow
 
 <p align="center">
-<img src="Assets/WindowsMedia/phone-terminal-live.png" width="30%" alt="Actual Windows terminal: Claude Code CLI version and Node.js test results">
-<img src="Assets/WindowsMedia/phone-gpt-live.png" width="30%" alt="ChatGPT desktop Codex workspace">
-<br><sub>Actual terminal · ChatGPT desktop · Return bar</sub>
+<img src="Assets/WindowsMedia/browser-phone-live.png" width="36%" alt="Chrome fitted to the Snug phone display">
+<img src="Assets/WindowsMedia/phone-terminal-live.png" width="30%" alt="Windows terminal running on the Snug phone display">
+<br><sub>Chrome window fitting · Real terminal operation</sub>
 </p>
 
 Search for a window in the App Library, then open the existing terminal on the phone display. The demonstration uses a local Claude Code CLI version check and Node.js tests without model inference; the virtual display was operated from the PC. The ChatGPT screenshot shows the real desktop workspace during an iPhone + UU connection; profile, workspace name and model label are redacted.
