@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">Snug for Windows — a dedicated portrait workspace on your phone</title>
+<desc id="desc">An editorial illustration showing a Windows desktop connected to a dedicated portrait phone display, with app library, touch interaction and window fitting concepts.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#182d48"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f8cff"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#e9eef6"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1280" height="640" rx="30" fill="url(#bg)"/>
+<circle cx="1030" cy="180" r="260" fill="#3b82f6" opacity=".08"/>
+<circle cx="1080" cy="520" r="210" fill="#38bdf8" opacity=".06"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+  <text x="78" y="94" fill="#93c5fd" font-size="14" font-weight="700" letter-spacing="4">WINDOWS · PORTRAIT WORKSPACE</text>
+  <text x="76" y="178" fill="#f8fafc" font-size="58" font-weight="750" letter-spacing="-2">Snug for Windows</text>
+  <text x="80" y="228" fill="#cbd5e1" font-size="25">Your Windows apps, shaped for your phone.</text>
+  <text x="80" y="270" fill="#94a3b8" font-size="17">A dedicated portrait display for UU Remote — not a scaled desktop.</text>
+  <g transform="translate(80 332)">
+    <rect width="180" height="42" rx="21" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity=".55"/>
+    <circle cx="22" cy="21" r="5" fill="#60a5fa"/><text x="38" y="27" fill="#dbeafe" font-size="14" font-weight="600">Window fitting</text>
+    <g transform="translate(194 0)"><rect width="166" height="42" rx="21" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity=".55"/><circle cx="22" cy="21" r="5" fill="#38bdf8"/><text x="38" y="27" fill="#dbeafe" font-size="14" font-weight="600">Touch control</text></g>
+    <g transform="translate(374 0)"><rect width="160" height="42" rx="21" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity=".55"/><circle cx="22" cy="21" r="5" fill="#a78bfa"/><text x="38" y="27" fill="#dbeafe" font-size="14" font-weight="600">App Library</text></g>
+  </g>
+  <text x="80" y="540" fill="#64748b" font-size="13" letter-spacing="2">INDEPENDENT WINDOWS PORT · .NET 10 · WPF</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="704" y="128" width="410" height="300" rx="20" fill="#0b1220" stroke="#64748b" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="718" y="143" width="382" height="266" rx="10" fill="#e9eef6"/>
+  <rect x="718" y="143" width="382" height="34" rx="10" fill="#dce4ef"/>
+  <circle cx="738" cy="160" r="5" fill="#94a3b8"/><circle cx="756" cy="160" r="5" fill="#94a3b8"/><circle cx="774" cy="160" r="5" fill="#94a3b8"/>
+  <rect x="748" y="196" width="320" height="182" rx="10" fill="#f8fafc"/>
+  <rect x="766" y="215" width="284" height="30" rx="7" fill="#e7eef8"/>
+  <text x="782" y="235" fill="#334155" font-size="13" font-weight="700">Windows workspace</text>
+  <rect x="766" y="260" width="130" height="98" rx="8" fill="#dbeafe"/>
+  <rect x="908" y="260" width="142" height="43" rx="8" fill="#e2e8f0"/>
+  <rect x="908" y="315" width="142" height="43" rx="8" fill="#e2e8f0"/>
+  <rect x="862" y="429" width="94" height="12" rx="6" fill="#64748b"/>
+  <path d="M818 441H1000L1023 454H795Z" fill="#94a3b8"/>
+</g>
+<path d="M1119 277C1157 277 1169 277 1191 277" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9"/>
+<circle cx="1119" cy="277" r="6" fill="#60a5fa"/>
+<g filter="url(#shadow)">
+  <rect x="1148" y="112" width="92" height="390" rx="23" fill="#0b1220" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="1156" y="137" width="76" height="335" rx="13" fill="url(#screen)"/>
+  <rect x="1181" y="121" width="27" height="5" rx="2.5" fill="#475569"/>
+  <text x="1166" y="168" fill="#1e293b" font-size="10" font-weight="700">APP LIBRARY</text>
+  <rect x="1165" y="181" width="58" height="24" rx="6" fill="#dbeafe"/>
+  <circle cx="1175" cy="193" r="4" fill="#2563eb"/>
+  <rect x="1183" y="190" width="31" height="5" rx="2.5" fill="#94a3b8"/>
+  <g fill="#cbd5e1"><rect x="1166" y="218" width="25" height="27" rx="6"/><rect x="1197" y="218" width="25" height="27" rx="6"/><rect x="1166" y="252" width="25" height="27" rx="6"/><rect x="1197" y="252" width="25" height="27" rx="6"/></g>
+  <g fill="#64748b"><rect x="1172" y="226" width="13" height="4" rx="2"/><rect x="1203" y="226" width="13" height="4" rx="2"/><rect x="1172" y="260" width="13" height="4" rx="2"/><rect x="1203" y="260" width="13" height="4" rx="2"/></g>
+  <rect x="1166" y="294" width="56" height="7" rx="3.5" fill="#dbeafe"/>
+  <rect x="1166" y="308" width="56" height="7" rx="3.5" fill="#dbeafe"/>
+  <rect x="1166" y="322" width="56" height="7" rx="3.5" fill="#dbeafe"/>
+  <rect x="1178" y="455" width="32" height="4" rx="2" fill="#64748b"/>
+</g>
+</svg>
