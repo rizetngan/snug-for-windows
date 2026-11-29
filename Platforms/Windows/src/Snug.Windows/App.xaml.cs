@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
@@ -21,6 +21,8 @@ public partial class App : System.Windows.Application
     private WelcomeWindow? _welcome;
     private bool _ownsMutex;
     private volatile bool _exiting;
+    private ReleaseUpdates? _updates;
+    private string? _pendingInstaller;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -68,6 +70,15 @@ public partial class App : System.Windows.Application
         _controller.PropertyChanged += OnControllerPropertyChanged;
         _controller.Start();
         CreateTray();
+        _updates = new ReleaseUpdates("rizetngan/snug-for-windows","Snug", tag => "Snug-Setup-"+tag[1..]+"-x64.exe",
+            () => !_exiting && _controller is { IsConnected:false, HasPlacedWindow:false },
+            async file => {
+                if (System.Windows.MessageBox.Show("Confirm that all UU remote sessions are disconnected. Windows will request administrator approval.", "Snug", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                    throw new OperationCanceledException("Installation cancelled.");
+                _pendingInstaller=file;
+                await ExitAsync();
+                if (!_exiting) { _pendingInstaller=null; throw new InvalidOperationException("Snug could not exit safely."); }
+            });
 
         var background = args.Any(argument =>
             string.Equals(argument, "--background", StringComparison.OrdinalIgnoreCase));
@@ -108,6 +119,9 @@ public partial class App : System.Windows.Application
         menu.Items.Add(_trayStatus);
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(open);
+        var checkUpdate = new ToolStripMenuItem("Check for Updates");
+        checkUpdate.Click += async (_, _) => { if (_updates is not null) await _updates.CheckAsync(true); };
+        menu.Items.Add(checkUpdate);
         menu.Items.Add(exit);
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => ShowSettings();
@@ -164,6 +178,11 @@ public partial class App : System.Windows.Application
             _tray = null;
         }
         _controller?.Dispose();
+        if (_pendingInstaller is not null)
+        {
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(_pendingInstaller) { UseShellExecute=true }); }
+            catch (Exception ex) { System.Windows.MessageBox.Show("Unable to launch installer: "+ex.Message, "Snug"); }
+        }
         Shutdown();
     }
 
