@@ -180,7 +180,17 @@ public partial class App : System.Windows.Application
         _controller?.Dispose();
         if (_pendingInstaller is not null)
         {
-            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(_pendingInstaller) { UseShellExecute=true }); }
+            try
+            {
+                var quotedPath = "'" + _pendingInstaller.Replace("'", "''") + "'";
+                var command = "Wait-Process -Id " + Environment.ProcessId + " -Timeout 45 -ErrorAction SilentlyContinue; " +
+                    "if (Get-Process -Id " + Environment.ProcessId + " -ErrorAction SilentlyContinue) { exit 1 }; " +
+                    "Start-Process -FilePath " + quotedPath + " -Wait";
+                var encoded = Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(command));
+                var start = new System.Diagnostics.ProcessStartInfo("powershell.exe") { UseShellExecute=false, CreateNoWindow=true };
+                foreach (var arg in new[] { "-NoProfile", "-EncodedCommand", encoded }) start.ArgumentList.Add(arg);
+                if (System.Diagnostics.Process.Start(start) is null) throw new InvalidOperationException("Unable to start update helper.");
+            }
             catch (Exception ex) { System.Windows.MessageBox.Show("Unable to launch installer: "+ex.Message, "Snug"); }
         }
         Shutdown();

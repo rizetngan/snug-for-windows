@@ -50,7 +50,7 @@ Snug for Windows is an independent community port of [Snug](https://github.com/z
 
 **0.2.51 release** · Windows x64 (tested on Windows 10 22H2).
 
-**[Download installer (Windows x64)](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.51/Snug-Setup-0.2.51-x64.exe)** · [Release notes](https://github.com/rizetngan/snug-for-windows/releases/tag/v0.2.51) · [SHA-256 checksums](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.51/SHA256SUMS.txt) · [Build from source](Platforms/Windows/README.en.md)
+**[Download installer (Windows x64)](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.52/Snug-Setup-0.2.52-x64.exe)** · [Release notes](https://github.com/rizetngan/snug-for-windows/releases/tag/v0.2.52) · [SHA-256 checksums](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.52/SHA256SUMS.txt) · [Build from source](Platforms/Windows/README.en.md)
 
 Installer: Snug-Setup-0.2.51-x64.exe. Adds a top safe area for the iPhone notch and keeps Snug navigation above the Windows secondary taskbar when switching apps. Expands the left-edge zoom rail to supported apps including Chrome/Edge, Cursor, VS Code and Antigravity. Retains UU bottom controls, three viewport presets and up to ten minutes of phone-display background hold. Turn Phone Screen OFF or quit Snug to release immediately. 371 automated tests passed. Standard Windows UAC approval is required to install.
 
@@ -200,3 +200,5 @@ Thanks to [Snug / zephyr4123](https://github.com/zephyr4123/snug), [UUyc-compani
 Original history, macOS source and copyright notices are preserved. This independently maintained and released Windows port is not an official upstream Windows build or an official UU Remote product.
 
 [MIT License](LICENSE) · [Third-party notices](Platforms/Windows/installer/THIRD_PARTY_NOTICES.md)
+
+> **Update-enabled v0.2.52**: automatic release checks at startup and every six hours; confirm updates using the platform-specific flow.

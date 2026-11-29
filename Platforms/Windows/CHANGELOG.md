@@ -1,3 +1,9 @@
+## 0.2.52
+
+- Check stable GitHub releases at startup and periodically.
+- Add Check for Updates to the tray; verify installer checksum and require confirmation before installing.
+- Do not start the updater while a remote session is detected; normal administrator approval remains required.
+
 ## 0.2.51 — iPhone notch safe area and app-switch taskbar recovery (release, 2026-11-26)
 
 - Real iPhone 13 Pro reproduction: Chrome was placed at raw Y=0 on a 1640x3170 Snug VDD, covering the notch region. The secondary Windows taskbar can also overtake the HomeBar after switching applications.

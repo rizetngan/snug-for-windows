@@ -50,7 +50,7 @@ Snug for Windows 是 [Snug](https://github.com/zephyr4123/snug) 的独立社区 
 
 **0.2.51 正式发布版** · Windows x64（Windows 10 22H2 已实测）
 
-**[下载安装包（Windows x64）](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.51/Snug-Setup-0.2.51-x64.exe)** · [发布说明](https://github.com/rizetngan/snug-for-windows/releases/tag/v0.2.51) · [SHA-256 校验](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.51/SHA256SUMS.txt) · [从源码构建](Platforms/Windows/README.md#构建与打包)
+**[下载安装包（Windows x64）](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.52/Snug-Setup-0.2.52-x64.exe)** · [发布说明](https://github.com/rizetngan/snug-for-windows/releases/tag/v0.2.52) · [SHA-256 校验](https://github.com/rizetngan/snug-for-windows/releases/download/v0.2.52/SHA256SUMS.txt) · [从源码构建](Platforms/Windows/README.md#构建与打包)
 
 安装包：Snug-Setup-0.2.51-x64.exe。新增 iPhone 刘海顶部安全区、反复切换应用后的底部任务栏层级恢复，以及可用于 Chrome/Edge、Cursor、VS Code、Antigravity 等已支持应用的左侧缩放轨道。保留 UU 底部操作区、三档画面比例和最长约10分钟的后台保留；371项核心测试通过。需要立即释放虚拟屏时，请关闭 Snug「手机屏」或退出 Snug。安装需正常 Windows 管理员授权。
 
@@ -200,3 +200,5 @@ cd snug-for-windows/Platforms/Windows
 保留原项目历史、macOS 源码与版权声明。Windows 版本独立开发、发布和维护，不属于原项目官方 Windows 版本或 UU 远程官方软件。
 
 [MIT License](LICENSE) · [第三方许可](Platforms/Windows/installer/THIRD_PARTY_NOTICES.md)
+
+> **?????? v0.2.52**???????? 6 ??????????????????????
