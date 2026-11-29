@@ -1,0 +1,85 @@
+name: Build and publish Windows installer
+on:
+  push:
+    tags: ['v*']
+    branches: [main]
+    paths: ['.github/workflows/release-windows.yml']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build
+        required: true
+        default: v0.2.52
+permissions:
+  contents: write
+concurrency:
+  group: snug-windows-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-2025
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v0.2.52' }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Validate release target
+        id: target
+        shell: pwsh
+        run: |
+          if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$') { throw 'Invalid release tag.' }
+          gh release view $env:RELEASE_TAG --json isDraft 2>$null
+          if ($LASTEXITCODE -eq 0) { 'exists=true' >> $env:GITHUB_OUTPUT } else { 'exists=false' >> $env:GITHUB_OUTPUT }
+      - uses: actions/checkout@v4
+        if: steps.target.outputs.exists == 'false'
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+      - uses: actions/setup-dotnet@v4
+        if: steps.target.outputs.exists == 'false'
+        with:
+          dotnet-version: '10.0.404'
+      - name: Install official Inno Setup compiler
+        if: steps.target.outputs.exists == 'false'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $installer
+          if ((Get-AuthenticodeSignature $installer).Status -ne 'Valid') { throw 'Inno Setup signature verification failed.' }
+          $destination = Join-Path $env:RUNNER_TEMP 'innosetup7'
+          $process = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$destination") -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Inno Setup installation failed.' }
+          $iscc = Join-Path $destination 'ISCC.exe'
+          if (!(Test-Path $iscc)) { throw 'Inno Setup compiler is missing.' }
+          "SNUG_ISCC=$iscc" >> $env:GITHUB_ENV
+      - name: Build and package
+        if: steps.target.outputs.exists == 'false'
+        working-directory: Platforms/Windows
+        shell: pwsh
+        run: |
+          $version = $env:RELEASE_TAG.Substring(1)
+          if (!(Get-Content src/Snug.Windows/Snug.Windows.csproj -Raw).Contains("<Version>$version</Version>")) { throw 'Version mismatch.' }
+          $env:SNUG_DOTNET_ROOT = Split-Path (Get-Command dotnet).Source
+          cmd /c package-snug.cmd
+          if ($LASTEXITCODE -ne 0) { throw 'Snug installer build failed.' }
+          $asset = "artifacts/installer/Snug-Setup-$version-x64.exe"
+          if (!(Test-Path $asset)) { throw 'Installer missing.' }
+          $hash = (Get-FileHash $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $asset -Leaf)" | Set-Content artifacts/installer/SHA256SUMS.txt -Encoding ascii
+          "SNUG_ASSET=Platforms/Windows/$asset" >> $env:GITHUB_ENV
+      - uses: softprops/action-gh-release@v2
+        if: steps.target.outputs.exists == 'false'
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: Snug for Windows ${{ env.RELEASE_TAG }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            ${{ env.SNUG_ASSET }}
+            Platforms/Windows/artifacts/installer/SHA256SUMS.txt
+          body: |
+            - Automatic stable-release checks and a manual tray update command.
+            - User-confirmed SHA-256 verified download and installation.
+            - Existing installation flow waits for Snug to exit and retains remote-session safeguards.
+            - Automated build and core tests are required; manual device acceptance was skipped.
