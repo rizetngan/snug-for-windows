@@ -111,7 +111,7 @@ Snug adapts the display mode to Chrome's minimum window width and restores the o
 <br><sub>Chrome window fitting · Real terminal operation</sub>
 </p>
 
-Search for a window in the App Library, then open the existing terminal on the phone display. The demonstration uses a local Claude Code CLI version check and Node.js tests without model inference; the virtual display was operated from the PC. The ChatGPT screenshot shows the real desktop workspace during an iPhone + UU connection; profile, workspace name and model label are redacted.
+Search for a window in the App Library, then open the existing terminal on the phone display. The demonstration uses a local Claude Code CLI version check and Node.js tests without model inference; the virtual display was operated from the PC.
 
 ### Touch gestures
 
